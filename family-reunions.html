@@ -105,6 +105,29 @@
   footer .links{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:14px;margin-bottom:12px;}
   footer .links a{color:var(--mauve);}
   footer .fine{color:var(--mauve);font-size:12.5px;max-width:none;}
+
+  /* stickers and layout */
+  main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}
+  main section{margin-bottom:0;position:relative;}
+  @media(min-width:760px){main .wrap{grid-template-columns:repeat(2,minmax(0,1fr));}main section:has(.price),main section:has(.others),main section.wide{grid-column:1/-1;}}
+  .stk{position:absolute;width:44px;height:44px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));pointer-events:none;z-index:1;}
+  .stk svg{width:100%;height:100%;display:block;}
+  .hero .stk{width:clamp(34px,8vw,64px);height:clamp(34px,8vw,64px);}
+  .hero .s1{left:6%;top:18%;--r:-12deg;}
+  .hero .s2{right:7%;top:14%;--r:10deg;}
+  .hero .s3{left:12%;bottom:12%;--r:8deg;}
+  .hero .s4{right:13%;bottom:10%;--r:-8deg;}
+  section .stk{top:-14px;right:16px;--r:10deg;}
+  section:nth-of-type(even) .stk{--r:-10deg;}
+  section h2{padding-right:44px;}
+  .stk{transform:rotate(var(--r,0deg));animation:bob 5s ease-in-out infinite;}
+  .hero .s2,.hero .s4,section:nth-of-type(even) .stk{animation-delay:-2.5s;}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r,0deg));}50%{transform:translateY(-7px) rotate(calc(var(--r,0deg) * -1));}}
+  @media(prefers-reduced-motion:reduce){.stk{animation:none;}}
+  body.calm main section{box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  body.calm main p{font-size:17px;line-height:1.75;}
+  body.calm .hero::before{background:radial-gradient(circle at 50% 50%,rgba(39,170,224,.10),transparent 65%);}
+  body.calm .hero .tag{font-size:22px;}
 </style>
 </head>
 <body>
@@ -118,6 +141,7 @@
 </header>
 
 <div class="hero">
+  <span class="stk s1"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 22L24 7l18 15v19H6z" fill="#27aae0" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 36s-7-4-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 5-7 9-7 9z" fill="#ed1b24" stroke="#ffffff" stroke-width="1.5"/></svg></span><span class="stk s2"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M30 8v22.5a6 6 0 1 1-4-5.6V12l-10 3v18.5a6 6 0 1 1-4-5.6V12z" fill="#27aae0" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="stk s3"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M20 6l16 4v6l-12-3v19a6 6 0 1 1-4-5.6z" fill="#ed1b24" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="stk s4"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41S6 30 6 17.5A9.5 9.5 0 0 1 24 12a9.5 9.5 0 0 1 18 5.5C42 30 24 41 24 41z" fill="#ed1b24" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
   <h1>Family reunions</h1>
   <p>Portland Metro mobile DJ, photo booth rental and MC</p>
   <p class="tag">Velvet Music Mixes. Press Play.</p>
@@ -126,18 +150,22 @@
 <main id="main">
 <div class="wrap">
 <section>
+  <span class="stk"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 22L24 7l18 15v19H6z" fill="#27aae0" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 36s-7-4-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 5-7 9-7 9z" fill="#ed1b24" stroke="#ffffff" stroke-width="1.5"/></svg></span>
   <h2>Music the whole family knows</h2>
   <p>A family reunion brings grandparents, cousins and kids into one room, and the music should work for all of them. I mix live from every generation's favorites, from the classics the grandparents grew up with to today's hits, and I keep every song clean for all ages.</p>
 </section>
 <section>
+  <span class="stk"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M30 8v22.5a6 6 0 1 1-4-5.6V12l-10 3v18.5a6 6 0 1 1-4-5.6V12z" fill="#27aae0" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
   <h2>Your family's songs</h2>
   <p>Every booking includes a music planning call. Tell me the songs your family always dances to, the ones that bring back memories, and anything to skip. Easy music while everyone catches up and eats, then a lift onto the dance floor.</p>
 </section>
 <section>
+  <span class="stk"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41S6 30 6 17.5A9.5 9.5 0 0 1 24 12a9.5 9.5 0 0 1 18 5.5C42 30 24 41 24 41z" fill="#ed1b24" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
   <h2>Help with the moments</h2>
   <p>Add an MC to welcome everyone, call families up for group photos, and run games or raffles. Add the photo booth so every branch of the family goes home with pictures.</p>
 </section>
 <section>
+  <span class="stk"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M20 6l16 4v6l-12-3v19a6 6 0 1 1-4-5.6z" fill="#ed1b24" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
   <h2>Where I play</h2>
   <p>Community halls, church halls, park shelters, backyards and restaurants across Portland, Milwaukie, Lake Oswego, Oregon City, Happy Valley, Clackamas and Gladstone. Outdoors, I bring my own power supply.</p>
 </section>
